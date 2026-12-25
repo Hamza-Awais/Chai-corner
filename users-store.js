@@ -1,10 +1,7 @@
-
 const USERS_KEY = "chaiUsers";
-
 
 const ADMIN_PASSWORD = "admin123";
 const USER_PASSWORD = "user1234";
-// NEW END
 
 const DUMMY_USERS = [
     { id: 1, name: "Ayesha Khan", email: "ayesha@example.com", phone: "0300 1112233", city: "lahore", chai: "masala", role: "Admin", access: "Full" },
@@ -19,7 +16,6 @@ function saveUsers(users) {
     localStorage.setItem(USERS_KEY, JSON.stringify(users));
 }
 
-
 function addMissingPasswords(users) {
     users.forEach((u) => {
         const isDummy = DUMMY_USERS.some((d) => d.id === u.id);
@@ -30,14 +26,13 @@ function addMissingPasswords(users) {
     saveUsers(users);
     return users;
 }
-// NEW END
 
 function loadUsers() {
     try {
         const saved = JSON.parse(localStorage.getItem(USERS_KEY));
-        if (Array.isArray(saved) && saved.length) return addMissingPasswords(saved); // CHANGED
+        if (Array.isArray(saved) && saved.length) return addMissingPasswords(saved);
     } catch (e) {
     }
     const copy = DUMMY_USERS.map((u) => ({ ...u }));
-    return addMissingPasswords(copy); // CHANGED
+    return addMissingPasswords(copy);
 }
