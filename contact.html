@@ -23,6 +23,10 @@
                 <li><a href="services.html">Services</a></li>
                 <li><a href="gallery.html">Gallery</a></li>
                 <li><a href="contact.html">Contact</a></li>
+                <!-- NEW START: login and dashboard links -->
+                <li data-admin-only hidden><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="login.html" data-auth-link>Login</a></li>
+                <!-- NEW END -->
             </ul>
         </nav>
     </header>
@@ -210,6 +214,10 @@
             }
         });
     </script>
+    <!-- NEW START: login scripts -->
+    <script src="users-store.js"></script>
+    <script src="auth.js"></script>
+    <!-- NEW END -->
 </body>
 
 </html>
