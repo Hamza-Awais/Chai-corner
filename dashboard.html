@@ -25,6 +25,23 @@
         <h1 class="h4 mb-3">Users</h1>
         <div class="row g-3 mb-4" id="stats"></div>
 
+        <!-- NEW START: graphs -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-4"><div class="panel p-3">
+                <h2 class="h6">Users by role</h2>
+                <div class="chart-box"><canvas id="roleChart" role="img" aria-label="Users by role"></canvas></div>
+            </div></div>
+            <div class="col-md-4"><div class="panel p-3">
+                <h2 class="h6">Users by city</h2>
+                <div class="chart-box"><canvas id="cityChart" role="img" aria-label="Users by city"></canvas></div>
+            </div></div>
+            <div class="col-md-4"><div class="panel p-3">
+                <h2 class="h6">Favorite chai</h2>
+                <div class="chart-box"><canvas id="chaiChart" role="img" aria-label="Favorite chai"></canvas></div>
+            </div></div>
+        </div>
+        <!-- NEW END -->
+
         <div class="alert alert-success py-2 d-none" id="notice" role="status"></div>
 
         <div class="panel p-3">
@@ -70,7 +87,7 @@
                         </label>
                         <label class="col-md-6">Favorite chai<input class="form-control" name="chai"></label>
                         <label class="col-md-6">Role
-                            <select class="form-select" name="role"><option>Admin</option><option>Staff</option><option>Customer</option></select>
+                            <select class="form-select" name="role"><option disabled>Admin</option><option>Staff</option><option>Customer</option></select>
                         </label>
                         <label class="col-md-6">Access
                             <select class="form-select" name="access"><option>Full</option><option>View only</option><option>Blocked</option></select>
@@ -86,6 +103,9 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- NEW START: graph library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- NEW END -->
     <script src="dashboard.js"></script>
 </body>
 </html>

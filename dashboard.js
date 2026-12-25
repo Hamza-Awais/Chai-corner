@@ -6,6 +6,25 @@ let openId = null;
 const byId = (id) => document.getElementById(id);
 const esc = (text) => String(text || "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
 
+// NEW START: graphs
+const charts = {};
+
+function drawChart(id, values) {
+    const count = {};
+    values.filter(Boolean).forEach((v) => (count[v] = (count[v] || 0) + 1));
+    if (charts[id]) charts[id].destroy();
+    charts[id] = new Chart(byId(id), {
+        type: "bar",
+        data: { labels: Object.keys(count), datasets: [{ data: Object.values(count), backgroundColor: "#1f3a5f" }] },
+        options: {
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+        }
+    });
+}
+// NEW END
+
 function render() {
     const users = loadUsers();
     const search = byId("search").value.trim().toLowerCase();
@@ -19,6 +38,12 @@ function render() {
     ];
     byId("stats").innerHTML = stats.map(([label, n]) =>
         `<div class="col-6 col-lg-3"><div class="stat p-3">${label}<strong>${n}</strong></div></div>`).join("");
+
+    // NEW START: graphs
+    drawChart("roleChart", users.map((u) => u.role));
+    drawChart("cityChart", users.map((u) => u.city));
+    drawChart("chaiChart", users.flatMap((u) => String(u.chai || "").split(", ")));
+    // NEW END
 
     const list = users.filter((u) =>
         (!role || u.role === role) && (u.name + " " + u.email).toLowerCase().includes(search));

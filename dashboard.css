@@ -2,6 +2,7 @@ body { background: #f4f6f9; color: #1f2937; }
 .topbar { background: #1f3a5f; }
 .stat, .panel { background: #fff; border: 1px solid #dde3ea; border-radius: 8px; }
 .stat strong { display: block; font-size: 1.75rem; color: #1f3a5f; }
+.chart-box { position: relative; height: 220px; } /* NEW */
 .table thead th { background: #eef1f5; color: #475569; font-weight: 600; white-space: nowrap; }
 .btn-navy { background: #1f3a5f; border-color: #1f3a5f; color: #fff; }
 .btn-navy:hover, .btn-navy:focus { background: #162b47; color: #fff; }
