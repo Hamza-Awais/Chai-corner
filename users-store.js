@@ -1,8 +1,7 @@
-// Users ka data browser ke localStorage mein save hota hai.
-// Ye file register.html aur dashboard.html dono use karte hain.
+
 const USERS_KEY = "chaiUsers";
 
-// NEW START: demo passwords (asli password yahan kabhi na likhein)
+
 const ADMIN_PASSWORD = "admin123";
 const USER_PASSWORD = "user1234";
 // NEW END
@@ -20,7 +19,7 @@ function saveUsers(users) {
     localStorage.setItem(USERS_KEY, JSON.stringify(users));
 }
 
-// NEW START: password ke baghair saved dummy users ko password do
+
 function addMissingPasswords(users) {
     users.forEach((u) => {
         const isDummy = DUMMY_USERS.some((d) => d.id === u.id);
@@ -38,7 +37,6 @@ function loadUsers() {
         const saved = JSON.parse(localStorage.getItem(USERS_KEY));
         if (Array.isArray(saved) && saved.length) return addMissingPasswords(saved); // CHANGED
     } catch (e) {
-        // kharab data ho to dummy data dobara load hoga
     }
     const copy = DUMMY_USERS.map((u) => ({ ...u }));
     return addMissingPasswords(copy); // CHANGED

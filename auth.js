@@ -1,5 +1,4 @@
-// NEW FILE: login, logout aur admin ki checking
-// Is file se pehle users-store.js load honi chahiye.
+
 const SESSION_KEY = "chaiSession";
 
 function currentUser() {
@@ -24,13 +23,13 @@ function logout() {
     location.href = "login.html";
 }
 
-// dashboard ke liye: admin na ho to login page par bhej do
+
 function requireAdmin() {
     const user = currentUser();
     if (!user || user.role !== "Admin") location.replace("login.html");
 }
 
-// navbar: Dashboard sirf admin ko, aur Login ki jagah Logout
+
 document.addEventListener("DOMContentLoaded", () => {
     const user = currentUser();
 
