@@ -18,6 +18,10 @@
                 <li><a href="services.html">Services</a></li>
                 <li><a href="gallery.html">Gallery</a></li>
                 <li><a href="contact.html">Contact</a></li>
+<!-- NEW START -->
+                <li data-admin-only hidden><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="login.html" data-auth-link>Login</a></li>
+<!-- NEW END -->
             </ul>
         </nav>
     </header>
@@ -29,7 +33,7 @@
 
     <section class="register-section">
         <div class="register-box">
-            <form action="#" method="post">
+            <form id="registerForm"> <!-- CHANGED -->
             <div class="r-heading">
                 <h1>Create your account</h1>
                 <p>Save favourites and receive members-only chai offers.</p>
@@ -88,6 +92,9 @@
             <div class="terms">
                 <label><input type="checkbox" name="terms" required> I agree to the terms and privacy policy.</label>
             </div>
+            <!-- NEW START -->
+            <p id="regError" role="alert" style="color:#b02a37; padding:0 5%;"></p>
+<!-- NEW END -->
             <button type="submit" class="submit-btn">Create account</button>
             </form>
         </div>
@@ -113,5 +120,39 @@
             <p>&copy; 2026 Chai Corner. Brewed with care.</p>
         </div>
     </footer>
+    <!-- NEW START -->
+    <script src="users-store.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        document.getElementById("registerForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const data = new FormData(e.target);
+            const error = document.getElementById("regError");
+            const users = loadUsers();
+            const name = data.get("fullname").trim();
+            const email = data.get("email").trim().toLowerCase();
+
+            if (!name) { error.textContent = "Please enter your name."; return; }
+            if (data.get("password") !== data.get("confirm")) { error.textContent = "Passwords do not match."; return; }
+            if (users.some((u) => u.email.toLowerCase() === email)) { error.textContent = "This email is already registered."; return; }
+
+            users.push({
+                id: Math.max(...users.map((u) => u.id)) + 1,
+                name,
+                email,
+                password: data.get("password"),
+                phone: data.get("phone").trim(),
+                city: data.get("city"),
+                gender: data.get("gender") || "",
+                chai: data.getAll("chai").join(", "),
+                role: "Customer",
+                access: "View only"
+            });
+            saveUsers(users);
+            alert("Account created. Please log in.");
+            location.href = "login.html";
+        });
+    </script>
+<!-- NEW END -->
 </body>
 </html>
