@@ -15,7 +15,7 @@ function drawChart(id, values) {
     if (charts[id]) charts[id].destroy();
     charts[id] = new Chart(byId(id), {
         type: "bar",
-        data: { labels: Object.keys(count), datasets: [{ data: Object.values(count), backgroundColor: "#1f3a5f" }] },
+        data: { labels: Object.keys(count), datasets: [{ data: Object.values(count), backgroundColor: "#C87A36" }] },
         options: {
             maintainAspectRatio: false,
             plugins: { legend: { display: false } },

@@ -6,10 +6,15 @@
     <title>Login - Chai Corner</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        body { background: #f1f4f8; }
-        .login-card { max-width: 400px; border-top: 4px solid #1f3a5f; }
-        .btn-navy { background: #1f3a5f; color: #fff; }
-        .btn-navy:hover, .btn-navy:focus { background: #162b47; color: #fff; }
+/* CHANGED: website theme */
+body { background: #fff6e9; color: #4B2E1E; font-family: "Times New Roman", Times, serif; }
+.btn, .form-control, .form-select { font-family: inherit; }
+.btn-navy { background: #C87A36; border-color: #C87A36; color: #fff; border-radius: 30px; }
+.btn-navy:hover, .btn-navy:focus, .btn-navy:active { background: #8e5b2f !important; border-color: #8e5b2f !important; color: #fff !important; }
+.form-control, .form-select { border-color: #d9c8b4; }
+.form-control:focus, .form-select:focus { border-color: #C87A36; box-shadow: 0 0 0 .2rem rgba(200,122,54,.25); }
+a { color: #8e5b2f; }
+.login-card { max-width: 400px; border: 0; border-top: 6px solid #4B2E1E; border-radius: 15px; color: #4B2E1E; }
     </style>
     <!-- NEW START: login check runs before the page shows -->
     <script src="users-store.js"></script>
@@ -19,6 +24,7 @@
 <body class="d-flex align-items-center justify-content-center min-vh-100 p-3">
     <main class="card login-card w-100 shadow-sm">
         <div class="card-body p-4">
+            <img src="assets/logo.svg" alt="" width="50" height="50" class="mb-2"> <!-- NEW -->
             <h1 class="h4 mb-1">Chai Corner</h1>
             <p class="text-secondary mb-4">Log in to your account</p>
 
