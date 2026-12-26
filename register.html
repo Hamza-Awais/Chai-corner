@@ -137,6 +137,8 @@
             if (!name) { error.textContent = "Please enter your name."; return; }
             if (data.get("password") !== data.get("confirm")) { error.textContent = "Passwords do not match."; return; }
             if (users.some((u) => u.email.toLowerCase() === email)) { error.textContent = "This email is already registered."; return; }
+            // NEW: password check
+            if (users.some((u) => u.password === data.get("password"))) { error.textContent = "Please choose a different password."; return; }
 
             users.push({
                 id: Math.max(...users.map((u) => u.id)) + 1,

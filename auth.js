@@ -9,7 +9,9 @@ function login(email, password) {
     const mail = email.trim().toLowerCase();
     const user = loadUsers().find((u) => u.email.toLowerCase() === mail);
 
-    if (!user || user.password !== password) return { error: "Incorrect email or password." };
+    // CHANGED: separate messages
+    if (!user) return { error: "This email is not registered. Please register first, then log in." };
+    if (user.password !== password) return { error: "Incorrect password." };
     if (user.access === "Blocked") return { error: "Your account is blocked." };
 
     localStorage.setItem(SESSION_KEY, user.id);
@@ -35,7 +37,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const link = document.querySelector("[data-auth-link]");
     if (link && user) {
-        link.textContent = "Logout (" + user.name + ")"; // CHANGED
+        link.textContent = "Logout";
+
+        // NEW START: user icon with name below
+        const profile = document.createElement("li");
+        profile.style.cssText = "display:flex; flex-direction:column; align-items:center; font-size:13px; color:rgb(84,53,25);";
+        profile.innerHTML = '<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm0 5a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm0 15a9 9 0 0 1-6.5-2.800c1.300-2.200 3.800-3.200 6.500-3.200s5.200 1 6.500 3.200A9 9 0 0 1 12 21Z"/></svg><span></span>';
+        profile.querySelector("span").textContent = user.name;
+        link.parentElement.after(profile);
+        // NEW END
         link.addEventListener("click", (e) => {
             e.preventDefault();
             logout();
