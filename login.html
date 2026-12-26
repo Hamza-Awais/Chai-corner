@@ -11,6 +11,10 @@
         .btn-navy { background: #1f3a5f; color: #fff; }
         .btn-navy:hover, .btn-navy:focus { background: #162b47; color: #fff; }
     </style>
+    <!-- NEW START: login check runs before the page shows -->
+    <script src="users-store.js"></script>
+    <script src="auth.js"></script>
+    <!-- NEW END -->
 </head>
 <body class="d-flex align-items-center justify-content-center min-vh-100 p-3">
     <main class="card login-card w-100 shadow-sm">
@@ -35,8 +39,6 @@
         </div>
     </main>
 
-    <script src="users-store.js"></script>
-    <script src="auth.js"></script>
     <script>
         document.getElementById("loginForm").addEventListener("submit", (e) => {
             e.preventDefault();

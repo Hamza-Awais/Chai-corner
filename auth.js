@@ -1,7 +1,7 @@
 const SESSION_KEY = "chaiSession";
 
 function currentUser() {
-    const id = Number(sessionStorage.getItem(SESSION_KEY));
+    const id = Number(localStorage.getItem(SESSION_KEY));
     return loadUsers().find((u) => u.id === id && u.access !== "Blocked") || null;
 }
 
@@ -12,13 +12,13 @@ function login(email, password) {
     if (!user || user.password !== password) return { error: "Incorrect email or password." };
     if (user.access === "Blocked") return { error: "Your account is blocked." };
 
-    sessionStorage.setItem(SESSION_KEY, user.id);
+    localStorage.setItem(SESSION_KEY, user.id);
     return { user };
 }
 
 function logout() {
-    sessionStorage.removeItem(SESSION_KEY);
-    location.href = "login.html";
+    localStorage.removeItem(SESSION_KEY);
+    location.href = "home.html"; // CHANGED
 }
 
 function requireAdmin() {
@@ -35,10 +35,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const link = document.querySelector("[data-auth-link]");
     if (link && user) {
-        link.textContent = "Logout";
+        link.textContent = "Logout (" + user.name + ")"; // CHANGED
         link.addEventListener("click", (e) => {
             e.preventDefault();
             logout();
         });
     }
 });
+
+// NEW START: page protection
+(function () {
+    const page = location.pathname.split("/").pop().replace(".html", "");
+    const user = currentUser();
+
+    if (!user && page !== "home" && page !== "" && page !== "login" && page !== "register") {
+        location.replace("login.html");
+    } else if (user && page === "login") {
+        location.replace(user.role === "Admin" ? "dashboard.html" : "home.html");
+    }
+})();
+// NEW END
