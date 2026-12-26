@@ -1,10 +1,10 @@
 const USERS_KEY = "chaiUsers";
 
+const ADMIN_EMAIL = "admin@gmail.com"; // NEW
 const ADMIN_PASSWORD = "admin123";
-const USER_PASSWORD = "user1234";
 
 const DUMMY_USERS = [
-    { id: 1, name: "Ayesha Khan", email: "ayesha@example.com", phone: "0300 1112233", city: "lahore", chai: "masala", role: "Admin", access: "Full" },
+    { id: 1, name: "Admin", email: ADMIN_EMAIL, phone: "0300 1112233", city: "lahore", chai: "masala", role: "Admin", access: "Full" },
     { id: 2, name: "Bilal Ahmed", email: "bilal@example.com", phone: "0301 2223344", city: "karachi", chai: "ginger", role: "Staff", access: "View only" },
     { id: 3, name: "Sana Malik", email: "sana@example.com", phone: "0302 3334455", city: "islamabad", chai: "cardamom", role: "Customer", access: "View only" },
     { id: 4, name: "Usman Ali", email: "usman@example.com", phone: "0303 4445566", city: "lahore", chai: "masala", role: "Customer", access: "View only" },
@@ -17,12 +17,20 @@ function saveUsers(users) {
 }
 
 function addMissingPasswords(users) {
+    // CHANGED: demo users are only dashboard data, they cannot log in
     users.forEach((u) => {
         const isDummy = DUMMY_USERS.some((d) => d.id === u.id);
-        if (isDummy && !u.password) {
-            u.password = u.id === 1 ? ADMIN_PASSWORD : USER_PASSWORD;
-        }
+        if (isDummy && u.id !== 1) delete u.password;
     });
+    // NEW START: admin login always comes from this file
+    let admin = users.find((u) => u.id === 1);
+    if (!admin) {
+        admin = { ...DUMMY_USERS[0] };
+        users.unshift(admin);
+    }
+    if (admin.name === "Ayesha Khan") admin.name = "Admin";
+    Object.assign(admin, { email: ADMIN_EMAIL, password: ADMIN_PASSWORD, role: "Admin", access: "Full" });
+    // NEW END
     saveUsers(users);
     return users;
 }
